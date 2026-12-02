@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="A calm, colorful space to plan your day and keep deadlines in sight.">
+  <title>Daylight — your day, in focus</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Daylight home"><span class="brand-mark">✳</span><span>daylight</span></a>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="filters" aria-label="Task views">
+        <button class="nav-item active" data-filter="all"><span class="nav-icon">◷</span> All tasks <span id="allCount" class="nav-count">0</span></button>
+        <button class="nav-item" data-filter="today"><span class="nav-icon">☀</span> Today <span id="todayCount" class="nav-count">0</span></button>
+        <button class="nav-item" data-filter="upcoming"><span class="nav-icon">▦</span> Upcoming</button>
+        <button class="nav-item" data-filter="done"><span class="nav-icon">✓</span> Completed</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="quote-mark">“</div>
+        <p class="sidebar-quote">Small steps every day add up to big change.</p>
+        <div class="quote-byline">A LITTLE REMINDER</div>
+        <button id="notifyButton" class="notify-button"><span>♧</span> Turn on reminders</button>
+        <div class="local-note"><span class="online-dot"></span> Saved on this device</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div id="dateLabel" class="date-label"></div><div class="top-actions"><span class="avatar">Y</span></div></header>
+      <section class="welcome">
+        <div><p class="eyebrow">A FRESH START, EVERY DAY</p><h1 id="greeting">Your day, in focus<span class="sun">✳</span></h1><p class="welcome-copy">A little progress is still progress. What would you like to get done?</p></div>
+        <div class="day-stamp"><span class="stamp-day" id="stampDay"></span><span class="stamp-month" id="stampMonth"></span></div>
+      </section>
+
+      <section class="progress-card" aria-label="Daily progress">
+        <div class="progress-copy"><span class="progress-icon">✦</span><div><strong id="progressTitle">Your day is yours to shape</strong><span id="progressText">Add a task and make a little progress.</span></div></div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+        <span id="progressPercent" class="progress-percent">0%</span>
+      </section>
+
+      <section class="task-section">
+        <div class="section-heading"><div><p class="eyebrow" id="sectionEyebrow">MAKE IT HAPPEN</p><h2 id="sectionTitle">Your tasks <span id="taskTotal" class="heading-count">0</span></h2></div><div class="sort-wrap"><span>Sort by</span><select id="sortSelect" aria-label="Sort tasks"><option value="date">Due date</option><option value="priority">Priority</option><option value="created">Recently added</option></select></div></div>
+        <form id="taskForm" class="add-task" autocomplete="off">
+          <span class="add-plus">＋</span><input id="taskTitle" type="text" maxlength="120" placeholder="Add a task to your day..." aria-label="Task title" required>
+          <div class="form-controls"><label class="date-control" title="Due date and time"><span>◷</span><input id="taskDue" type="datetime-local" aria-label="Due date and time" required></label><label class="priority-control"><span class="priority-dot medium"></span><select id="taskPriority" aria-label="Priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></label><button class="add-button" type="submit">Add task <span>↗</span></button></div>
+        </form>
+        <div id="taskList" class="task-list" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state"><div class="empty-illustration"><span class="empty-sun">✳</span><span class="empty-check">✓</span></div><h3 id="emptyTitle">A little room to breathe.</h3><p id="emptyCopy">Nothing on your list yet. Add a task above and make today yours.</p></div>
+      </section>
+      <footer class="footer-note"><span>✿</span> One thing at a time. You’re doing just fine.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
