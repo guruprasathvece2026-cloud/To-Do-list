@@ -79,8 +79,15 @@
     const composer=$('composer');composer.classList.remove('deployed');void composer.offsetWidth;composer.classList.add('deployed');setTimeout(()=>composer.classList.remove('deployed'),900);
   }
   function followCursor() {
-    const point=followCursor.point||{x:0,y:0};
-    document.querySelectorAll('.bot-eye').forEach(eye=>{const box=eye.parentElement.getBoundingClientRect(),dx=Math.max(-2.2,Math.min(2.2,(point.x-box.left-box.width/2)*.035)),dy=Math.max(-1.5,Math.min(1.5,(point.y-box.top-box.height/2)*.035));eye.style.transform=`translate(${dx}px,${dy}px)`;});
+    const point=followCursor.point||{x:innerWidth*.5,y:innerHeight*.5}, scene=$('botScene');
+    if(scene){
+      const rect=scene.getBoundingClientRect(), centerX=rect.left+rect.width/2, centerY=rect.top+rect.height*.45;
+      const vx=point.x-centerX, vy=point.y-centerY, distance=Math.hypot(vx,vy)||1;
+      const gazeX=Math.max(-3.8,Math.min(3.8,vx/distance*3.8)), gazeY=Math.max(-3.8,Math.min(3.8,vy/distance*3.8));
+      scene.querySelectorAll('.bot-pupil').forEach(pupil=>{pupil.style.transform=`translate(${gazeX}px,${gazeY}px)`;});
+      const leanX=Math.max(-1,Math.min(1,(point.x/innerWidth-.5)*2)), leanY=Math.max(-1,Math.min(1,(point.y/innerHeight-.5)*2));
+      scene.style.transform=`translate3d(${leanX*11}px,${leanY*8}px,0) rotate(${leanX*3.5}deg)`;
+    }
     if(Date.now()-(setBotMood.last||Date.now())>15000&&!document.querySelector('.bot.sleepy'))setBotMood('sleepy');
     requestAnimationFrame(followCursor);
   }
@@ -124,7 +131,7 @@
   document.addEventListener('dragstart',()=>setBotMood('curious',1000),true);
   $('clearCompleted').onclick=()=>{const removed=state.tasks.filter(t=>t.done);if(!removed.length)return;$('clearCompleted').disabled=true;document.querySelectorAll('.task-card.completed').forEach((el,i)=>{el.style.animationDelay=`${i*55}ms`;el.classList.add('leaving');});setTimeout(()=>{state.tasks=state.tasks.filter(t=>!t.done);persist();render();toast(`${removed.length} completed mission${removed.length===1?'':'s'} cleared.`,()=>{state.tasks=[...state.tasks,...removed];});},Math.min(900,420+removed.length*55));};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.activeElement.blur?.();return;}if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('searchInput').focus();}if(e.key.toLowerCase()==='n'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))$('taskTitle').focus();if(e.key.toLowerCase()==='f'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))$('focusToggle').click();if(e.key.toLowerCase()==='m'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))$('soundToggle').click();});
-  document.addEventListener('mousemove',e=>{followCursor.point={x:e.clientX,y:e.clientY};setBotMood.last=Date.now();document.documentElement.style.setProperty('--mx',`${e.clientX/innerWidth*100}%`);document.documentElement.style.setProperty('--my',`${e.clientY/innerHeight*100}%`);},{passive:true});
-  document.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)followCursor.point={x:t.clientX,y:t.clientY};},{passive:true});
+  document.addEventListener('pointermove',e=>{followCursor.point={x:e.clientX,y:e.clientY};setBotMood.last=Date.now();document.documentElement.style.setProperty('--mx',`${e.clientX/innerWidth*100}%`);document.documentElement.style.setProperty('--my',`${e.clientY/innerHeight*100}%`);},{passive:true});
+  document.addEventListener('pointerdown',e=>{followCursor.point={x:e.clientX,y:e.clientY};setBotMood.last=Date.now();},{passive:true});
   load(); $('sortSelect').value=state.sort; $('searchInput').value=state.search; $('focusToggle').setAttribute('aria-pressed',String(state.focus)); $('soundToggle').setAttribute('aria-pressed',String(state.sound)); $('taskDue').value=future(60); clock(); setInterval(clock,1000); render(); persist(); requestAnimationFrame(followCursor);
 })();
