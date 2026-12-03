@@ -1,4 +1,4 @@
-# Daylight
+# PRIMEDAY
 
 A calm, colorful to-do list that saves tasks in your browser. Add a task, due date and time, and priority; filter by Today, Upcoming, or Completed; and optionally receive a browser notification when a deadline is near.
 
