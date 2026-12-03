@@ -69,6 +69,23 @@
     if (duration) setBotMood.timer=setTimeout(()=>document.querySelectorAll('.bot').forEach(bot=>bot.classList.remove(mood)),duration);
     setBotMood.last=Date.now();
   }
+  function animateButton(button) {
+    const motion = button.matches('.deploy-button') ? 'motion-deploy'
+      : button.matches('.mission-check') ? 'motion-complete'
+      : button.matches('.delete') ? 'motion-delete'
+      : button.matches('.undo-button') ? 'motion-undo'
+      : button.matches('.small') ? 'motion-edit'
+      : button.matches('.tab') ? 'motion-filter'
+      : button.matches('.category-pill') ? 'motion-category'
+      : button.matches('#clearCompleted') ? 'motion-clear'
+      : button.matches('#focusToggle') ? 'motion-focus'
+      : button.matches('#soundToggle') ? 'motion-sound' : 'motion-tap';
+    button.classList.remove('button-feedback', ...['motion-deploy','motion-complete','motion-delete','motion-undo','motion-edit','motion-filter','motion-category','motion-clear','motion-focus','motion-sound','motion-tap']);
+    void button.offsetWidth;
+    button.classList.add('button-feedback',motion);
+    clearTimeout(button.feedbackTimer);
+    button.feedbackTimer=setTimeout(()=>button.classList.remove('button-feedback',motion),650);
+  }
   function playChime(kind) {
     if (!state.sound) return;
     try { const Audio=window.AudioContext||window.webkitAudioContext; if(!Audio)return; const ctx=new Audio(),osc=ctx.createOscillator(),gain=ctx.createGain(); osc.type='sine'; osc.frequency.value=kind==='complete'?880:620; gain.gain.setValueAtTime(.04,ctx.currentTime); gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.16); osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime+.17); osc.onended=()=>ctx.close(); } catch {}
@@ -129,6 +146,7 @@
   $('taskTitle').addEventListener('input',()=>{if($('taskTitle').value)setBotMood('excited');});
   document.querySelector('.priority-select').addEventListener('mouseenter',()=>setBotMood('curious',900));
   document.addEventListener('dragstart',()=>setBotMood('curious',1000),true);
+  document.addEventListener('click',e=>{const button=e.target.closest('button');if(button&&!button.disabled)animateButton(button);},true);
   $('clearCompleted').onclick=()=>{const removed=state.tasks.filter(t=>t.done);if(!removed.length)return;$('clearCompleted').disabled=true;document.querySelectorAll('.task-card.completed').forEach((el,i)=>{el.style.animationDelay=`${i*55}ms`;el.classList.add('leaving');});setTimeout(()=>{state.tasks=state.tasks.filter(t=>!t.done);persist();render();toast(`${removed.length} completed mission${removed.length===1?'':'s'} cleared.`,()=>{state.tasks=[...state.tasks,...removed];});},Math.min(900,420+removed.length*55));};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.activeElement.blur?.();return;}if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('searchInput').focus();}if(e.key.toLowerCase()==='n'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))$('taskTitle').focus();if(e.key.toLowerCase()==='f'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))$('focusToggle').click();if(e.key.toLowerCase()==='m'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))$('soundToggle').click();});
   document.addEventListener('pointermove',e=>{followCursor.point={x:e.clientX,y:e.clientY};setBotMood.last=Date.now();document.documentElement.style.setProperty('--mx',`${e.clientX/innerWidth*100}%`);document.documentElement.style.setProperty('--my',`${e.clientY/innerHeight*100}%`);},{passive:true});
