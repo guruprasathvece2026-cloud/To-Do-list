@@ -3,58 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f4">
-  <meta name="description" content="A calm, colorful space to plan your day and keep deadlines in sight.">
-  <title>Daylight — your day, in focus</title>
+  <meta name="theme-color" content="#060714">
+  <meta name="description" content="Daylight command center — focus, prioritize, and complete your next mission.">
+  <title>Daylight // Command Center</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" aria-label="Daylight home"><span class="brand-mark">✳</span><span>daylight</span></a>
-      <div class="sidebar-label">YOUR SPACE</div>
-      <nav class="filters" aria-label="Task views">
-        <button class="nav-item active" data-filter="all"><span class="nav-icon">◷</span> All tasks <span id="allCount" class="nav-count">0</span></button>
-        <button class="nav-item" data-filter="today"><span class="nav-icon">☀</span> Today <span id="todayCount" class="nav-count">0</span></button>
-        <button class="nav-item" data-filter="upcoming"><span class="nav-icon">▦</span> Upcoming</button>
-        <button class="nav-item" data-filter="done"><span class="nav-icon">✓</span> Completed</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="quote-mark">“</div>
-        <p class="sidebar-quote">Small steps every day add up to big change.</p>
-        <div class="quote-byline">A LITTLE REMINDER</div>
-        <button id="notifyButton" class="notify-button"><span>♧</span> Turn on reminders</button>
-        <div class="local-note"><span class="online-dot"></span> Saved on this device</div>
-      </div>
-    </aside>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grid-sheen" aria-hidden="true"></div>
+  <main class="dashboard" id="dashboard">
+    <header class="hud glass">
+      <a class="brand" href="#" aria-label="Daylight command center home"><span class="brand-glyph">D<span>·</span></span><span><b>DAYLIGHT</b><small>PERSONAL COMMAND CENTER</small></span></a>
+      <div class="hud-center"><span class="live-dot"></span><span id="liveDate">SYSTEM READY</span><time id="clock">--:--:--</time></div>
+      <div class="hud-right"><div class="ring-wrap" aria-label="Daily completion"><svg viewBox="0 0 58 58" role="img"><defs><linearGradient id="ringGradient"><stop stop-color="#06b6d4"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle class="ring-track" cx="29" cy="29" r="24"/><circle id="progressRing" class="ring-progress" cx="29" cy="29" r="24"/></svg><span id="ringValue">0%</span></div><div class="ring-caption">TODAY<br><strong id="ringCount">0 / 0</strong></div><button id="focusToggle" class="icon-button" aria-pressed="false" title="Focus mode (F)">◉</button></div>
+    </header>
 
-    <main class="main-content">
-      <header class="topbar"><div id="dateLabel" class="date-label"></div><div class="top-actions"><span class="avatar">Y</span></div></header>
-      <section class="welcome">
-        <div><p class="eyebrow">A FRESH START, EVERY DAY</p><h1 id="greeting">Your day, in focus<span class="sun">✳</span></h1><p class="welcome-copy">A little progress is still progress. What would you like to get done?</p></div>
-        <div class="day-stamp"><span class="stamp-day" id="stampDay"></span><span class="stamp-month" id="stampMonth"></span></div>
-      </section>
+    <section class="hero"><div><p class="kicker">THURSDAY / EXECUTION WINDOW OPEN</p><h1>Make it <span>happen.</span></h1><p class="hero-copy">One clear move at a time. Your next win is already in reach.</p></div><div class="hero-signal"><span class="signal-bars"><i></i><i></i><i></i><i></i><i></i></span><span>FOCUS SIGNAL<br><b>OPTIMAL</b></span></div></section>
 
-      <section class="progress-card" aria-label="Daily progress">
-        <div class="progress-copy"><span class="progress-icon">✦</span><div><strong id="progressTitle">Your day is yours to shape</strong><span id="progressText">Add a task and make a little progress.</span></div></div>
-        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
-        <span id="progressPercent" class="progress-percent">0%</span>
-      </section>
+    <section class="composer glass" aria-label="Create a task"><form id="taskForm"><label class="title-field"><span class="field-mark">＋</span><input id="taskTitle" maxlength="120" placeholder="What’s your next mission?" aria-label="Task title" required></label><div class="composer-controls"><label class="select-wrap"><span>CLASS</span><select id="taskCategory" aria-label="Task category"><option>Work</option><option>Personal</option><option>System</option><option>Urgent</option></select></label><label class="select-wrap priority-select"><span>PRIORITY</span><select id="taskPriority" aria-label="Task priority"><option value="low">LOW</option><option value="medium" selected>MEDIUM</option><option value="critical">CRITICAL</option></select></label><label class="date-wrap"><span>DEADLINE</span><input id="taskDue" type="datetime-local" aria-label="Task deadline"></label><button class="deploy-button" type="submit"><span>DEPLOY TASK</span><b>↗</b></button></div></form></section>
 
-      <section class="task-section">
-        <div class="section-heading"><div><p class="eyebrow" id="sectionEyebrow">MAKE IT HAPPEN</p><h2 id="sectionTitle">Your tasks <span id="taskTotal" class="heading-count">0</span></h2></div><div class="sort-wrap"><span>Sort by</span><select id="sortSelect" aria-label="Sort tasks"><option value="date">Due date</option><option value="priority">Priority</option><option value="created">Recently added</option></select></div></div>
-        <form id="taskForm" class="add-task" autocomplete="off">
-          <span class="add-plus">＋</span><input id="taskTitle" type="text" maxlength="120" placeholder="Add a task to your day..." aria-label="Task title" required>
-          <div class="form-controls"><label class="date-control" title="Due date and time"><span>◷</span><input id="taskDue" type="datetime-local" aria-label="Due date and time" required></label><label class="priority-control"><span class="priority-dot medium"></span><select id="taskPriority" aria-label="Priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></label><button class="add-button" type="submit">Add task <span>↗</span></button></div>
-        </form>
-        <div id="taskList" class="task-list" aria-live="polite"></div>
-        <div id="emptyState" class="empty-state"><div class="empty-illustration"><span class="empty-sun">✳</span><span class="empty-check">✓</span></div><h3 id="emptyTitle">A little room to breathe.</h3><p id="emptyCopy">Nothing on your list yet. Add a task above and make today yours.</p></div>
-      </section>
-      <footer class="footer-note"><span>✿</span> One thing at a time. You’re doing just fine.</footer>
-    </main>
-  </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <section class="controls glass" aria-label="Search and filters"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search the stream…  /" aria-label="Search tasks"><kbd>/</kbd></label><nav class="status-tabs" aria-label="Status filters"><button class="tab active" data-status="all">ALL <b id="countAll">0</b></button><button class="tab" data-status="active">ACTIVE <b id="countActive">0</b></button><button class="tab" data-status="completed">DONE <b id="countCompleted">0</b></button></nav><div class="control-right"><div id="categoryFilters" class="category-filters" aria-label="Category filters"></div><label class="sort-box"><span>SORT</span><select id="sortSelect" aria-label="Sort by"><option value="custom">CUSTOM</option><option value="priority">PRIORITY</option><option value="due">DUE DATE</option></select></label></div></section>
+
+    <section class="stream-section"><div class="stream-heading"><div><p class="kicker">MISSION LOG</p><h2 id="streamTitle">Active stream <span class="count-chip" id="visibleCount">0</span></h2></div><button id="clearCompleted" class="text-button">CLEAR COMPLETED <span>↗</span></button></div><div id="taskList" class="task-stream" aria-live="polite"></div><div id="emptyState" class="empty-state glass" hidden><div class="empty-orbit"><span>✦</span></div><h3>Nothing on this channel.</h3><p>Deploy a mission above and give your future self a win.</p></div></section>
+    <footer class="footer"><span><i class="live-dot"></i> ALL SYSTEMS NOMINAL</span><span>LOCAL STORAGE <b>●</b> ACTIVE</span><span>SHORTCUTS <kbd>N</kbd> NEW <kbd>/</kbd> SEARCH <kbd>F</kbd> FOCUS</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div><div id="particleLayer" class="particle-layer" aria-hidden="true"></div>
   <script src="app.js" defer></script>
 </body>
 </html>
