@@ -151,5 +151,18 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.activeElement.blur?.();return;}if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('searchInput').focus();}if(e.key.toLowerCase()==='n'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))$('taskTitle').focus();if(e.key.toLowerCase()==='f'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))$('focusToggle').click();if(e.key.toLowerCase()==='m'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))$('soundToggle').click();});
   document.addEventListener('pointermove',e=>{followCursor.point={x:e.clientX,y:e.clientY};setBotMood.last=Date.now();document.documentElement.style.setProperty('--mx',`${e.clientX/innerWidth*100}%`);document.documentElement.style.setProperty('--my',`${e.clientY/innerHeight*100}%`);},{passive:true});
   document.addEventListener('pointerdown',e=>{followCursor.point={x:e.clientX,y:e.clientY};setBotMood.last=Date.now();},{passive:true});
+  const glassKey = $('glassKey');
+  if (glassKey && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.addEventListener('pointermove',e=>{
+      const r=glassKey.getBoundingClientRect(), dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2), near=Math.max(0,1-Math.hypot(dx,dy)/440);
+      glassKey.style.setProperty('--rx',`${12-Math.max(-1,Math.min(1,dy/170))*13}deg`);
+      glassKey.style.setProperty('--ry',`${-18+Math.max(-1,Math.min(1,dx/190))*18}deg`);
+      glassKey.style.setProperty('--dx',`${Math.max(-8,Math.min(8,dx/46))*near}px`);
+      glassKey.style.setProperty('--dy',`${Math.max(-7,Math.min(7,dy/52))*near}px`);
+      glassKey.style.setProperty('--lx',`${Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))}%`);
+      glassKey.style.setProperty('--ly',`${Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))}%`);
+    },{passive:true});
+    document.addEventListener('pointerdown',e=>{const r=glassKey.getBoundingClientRect();if(e.clientX>=r.left-35&&e.clientX<=r.right+35&&e.clientY>=r.top-35&&e.clientY<=r.bottom+35){glassKey.classList.add('pressed');setTimeout(()=>glassKey.classList.remove('pressed'),190);}},{passive:true});
+  }
   load(); $('sortSelect').value=state.sort; $('searchInput').value=state.search; $('focusToggle').setAttribute('aria-pressed',String(state.focus)); $('soundToggle').setAttribute('aria-pressed',String(state.sound)); $('taskDue').value=future(60); clock(); setInterval(clock,1000); render(); persist(); requestAnimationFrame(followCursor);
 })();
